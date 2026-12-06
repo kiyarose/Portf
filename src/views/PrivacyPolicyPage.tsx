@@ -9,12 +9,13 @@ import { themedClass } from "../utils/themeClass";
 import { cn } from "../utils/cn";
 import { goBackOrNavigateHome } from "../utils/navigation";
 import { getBuildUpdatedAt } from "../data/build";
+import { SITE_NAME } from "../data/site";
 
-// Replace these with your security and privacy contact addresses.
 const GDPR_CONTACT_EMAIL =
-  (import.meta.env.VITE_GDPR_CONTACT as string) || "security@example.com";
+  (import.meta.env.VITE_GDPR_CONTACT as string) || "gdpr@sillylittle.tech";
 const PRIVACY_CONTACT_EMAIL =
-  (import.meta.env.VITE_PRIVACY_CONTACT as string) || "privacy@example.com";
+  (import.meta.env.VITE_PRIVACY_CONTACT as string) ||
+  "privacy@sillylittle.tech";
 
 type PolicySection = {
   title: string;
@@ -265,7 +266,7 @@ export function PrivacyPolicyPage() {
   const { theme } = useTheme();
 
   useEffect(() => {
-    document.title = "Privacy Policy • Your Name";
+    document.title = `Privacy Policy • ${SITE_NAME}`;
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, left: 0 });
     }
@@ -421,10 +422,10 @@ function PolicyHeading() {
 function PolicyIntro() {
   return (
     <p className={cn(paragraphClass, "mt-4")}>
-      Your privacy matters. This Privacy Policy explains how the site owner
-      (replace the name below) collects, uses, and safeguards personal
-      information when you visit the deployed site.{" "}
-      <AdminHint>Your Name</AdminHint> may collect additional information when
+      Your privacy matters. This Privacy Policy explains how{" "}
+      <AdminHint>{SITE_NAME}</AdminHint> collects, uses, and safeguards personal
+      information when you visit kiya.cat and related portfolio pages.{" "}
+      <AdminHint>{SITE_NAME}</AdminHint> may collect additional information when
       you interact with the contact form or engage with the analytics services
       that power the site.
     </p>

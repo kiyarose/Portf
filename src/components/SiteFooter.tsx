@@ -1,5 +1,6 @@
 import { useId, useMemo } from "react";
 import { generateBuildLabel } from "../data/build";
+import { SITE_NAME } from "../data/site";
 import { useTheme } from "../hooks/useTheme";
 import AdminHint from "./AdminHint";
 import type { Theme } from "../providers/theme-context";
@@ -8,7 +9,10 @@ import { themedClass } from "../utils/themeClass";
 export function SiteFooter() {
   const { theme } = useTheme();
   const currentYear = new Date().getFullYear();
-  const buildLabel = useMemo(() => generateBuildLabel(), []);
+  const buildLabel = useMemo(
+    () => generateBuildLabel({ stableRenderSuffix: true }),
+    [],
+  );
   const buildTooltipId = useId();
   const footerSurface = themedClass(
     theme,
@@ -68,8 +72,7 @@ function FooterBranding({
     <span className={`inline-flex items-center gap-1 ${brandingColor}`}>
       <span className="text-base text-accent">©</span>
       <span>{currentYear}</span>
-      {/* Replace the name below with your display name. AdminHint supports a long-press link to an admin URL. */}
-      <AdminHint>Your Name</AdminHint>
+      <AdminHint>{SITE_NAME}</AdminHint>
     </span>
   );
 }
