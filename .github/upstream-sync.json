@@ -26,6 +26,13 @@
     "public/_headers",
     "public/_redirects",
     "public/404.html",
+    "public/500.html",
+    "public/fallback/**",
+    "src/App.tsx",
+    "src/components/SiteFooter.tsx",
+    "src/components/FeedbackBubble.tsx",
+    "src/sections/ContactSection.tsx",
+    "src/views/PrivacyPolicyPage.tsx",
     "scripts/publish-r2-data.mjs",
     "scripts/generate-icon-bundle.mjs",
     "scripts/upstream-*.mjs",
@@ -63,8 +70,7 @@
     "astro.config.mjs",
     "playwright.config.ts",
     "vitest.config.ts",
-    "public/scripts/**",
-    "public/fallback/**"
+    "public/scripts/**"
   ],
   "preferTheirsOnConflict": [
     "package-lock.json",

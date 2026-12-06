@@ -22,6 +22,7 @@ import { SiteFooter } from "./components/SiteFooter";
 import { FeedbackBubble } from "./components/FeedbackBubble";
 import AdminHint from "./components/AdminHint";
 import { useAnimatedScroll } from "./hooks/useAnimatedScroll";
+import { SITE_NAME } from "./data/site";
 
 export default function App() {
   const { theme } = useTheme();
@@ -137,7 +138,7 @@ function LogoLink({ theme }: { theme: Theme }) {
         className="text-xl text-accent sm:text-2xl"
         aria-hidden="true"
       />
-      <AdminHint>Your Name</AdminHint>
+      <AdminHint>{SITE_NAME}</AdminHint>
     </a>
   );
 }
